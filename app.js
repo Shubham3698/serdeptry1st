@@ -97,6 +97,7 @@ const myBucketRoutes = require("./routes/english/myBucketRoutes");
 
 // 🚀 YAHAN FIX KIYA HAI: Path me '/english/' add kiya taaki sahi jagah se file uthaye
 const ytBucketRoutes = require("./routes/english/youtubeRoute"); 
+const gtaRoutes = require('./routes/gtaRoutes');
 
 // =====================
 // Routes Use
@@ -130,6 +131,7 @@ app.use('/api', courseRoutes);
 app.use('/api/ai-tutor', aiTutorRoutes);
 app.use('/api/squads', squadRoutes);
 app.use('/api', youtubeRoute);
+app.use('/api/gta', gtaRoutes);
 
 // =====================
 // Test Route
