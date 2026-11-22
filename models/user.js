@@ -44,7 +44,13 @@ const userSchema = new mongoose.Schema({
   createdAt: { 
     type: Date, 
     default: Date.now 
+  },
+
+usedCodes: {
+    type: [String],
+    default: []
   }
+
   ,wishlist: [{ 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'Product' 

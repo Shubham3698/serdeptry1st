@@ -114,4 +114,49 @@ router.post("/game-credit", async (req, res) => {
   } catch (err) { res.status(500).json({ success: false }); }
 });
 
+const PROMO_CODES = {
+  "DAMEETO500": 500,
+  "SPIDEY700": 700,
+  "PRO800": 800,
+  "JS": 50,
+};
+
+router.post("/redeem-code", async (req, res) => {
+  try {
+    const { email, code } = req.body;
+    if (!email || !code) {
+      return res.status(400).json({ success: false, message: "Please enter a redeem code!" });
+    }
+
+    const formattedCode = code.trim().toUpperCase();
+    const rewardCoins = PROMO_CODES[formattedCode];
+
+    if (!rewardCoins) {
+      return res.status(400).json({ success: false, message: "Invalid Redeem Code! ❌" });
+    }
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found!" });
+    }
+
+    if (user.usedCodes && user.usedCodes.includes(formattedCode)) {
+      return res.status(400).json({ success: false, message: "Ye code aap pehle hi use kar chuke ho! ⚠️" });
+    }
+
+    user.credits = (user.credits || 0) + rewardCoins;
+    user.usedCodes = [...(user.usedCodes || []), formattedCode];
+    await user.save();
+
+    res.json({
+      success: true,
+      message: `🎉 ${rewardCoins} Coins added to your wallet!`,
+      credits: user.credits,
+    });
+  } catch (err) {
+    console.error("Redeem error:", err);
+    res.status(500).json({ success: false, message: "Server error, try again!" });
+  }
+});
+
 module.exports = router;
