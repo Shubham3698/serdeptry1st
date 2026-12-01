@@ -159,4 +159,43 @@ router.post("/redeem-code", async (req, res) => {
   }
 });
 
+// GET: All Users Leaderboard
+router.get("/leaderboard", async (req, res) => {
+  try {
+    const { email } = req.query;
+
+    const allUsers = await User.find({})
+      .sort({ credits: -1, createdAt: 1 })
+      .select("name email credits");
+
+    const leaderboard = allUsers.map((u, index) => ({
+      rank: index + 1,
+      name: u.name || (u.email ? u.email.split("@")[0] : "Gamer"),
+      email: u.email,
+      credits: u.credits || 0,
+    }));
+
+    let myRank = null;
+    if (email) {
+      const found = leaderboard.find(
+        (u) => u.email?.toLowerCase() === email.toLowerCase()
+      );
+      if (found) myRank = found.rank;
+    }
+
+    res.json({
+      success: true,
+      totalUsers: leaderboard.length,
+      leaderboard,
+      myRank,
+    });
+  } catch (err) {
+    console.error("Leaderboard error:", err);
+    res.status(500).json({
+      success: false,
+      message: "Leaderboard load karne mein error aaya",
+    });
+  }
+});
+
 module.exports = router;
