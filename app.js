@@ -37,7 +37,8 @@ const allowedOrigins = [
   "https://dameeto.in",
   "https://serdeptry1st.onrender.com",
   "https://www.dameeto.in",
-  "https://english1stcomm.vercel.app"
+  "https://english1stcomm.vercel.app",
+  "https://cozydrop-frontend.vercel.app"
 ];
 
 app.use(cors({
@@ -99,6 +100,8 @@ const myBucketRoutes = require("./routes/english/myBucketRoutes");
 const ytBucketRoutes = require("./routes/english/youtubeRoute"); 
 const gtaRoutes = require('./routes/gtaRoutes');
 
+const pickerRoutes = require("./routes/cozyDelivery/pickerRoutes");
+const parcelRoutes = require("./routes/cozyDelivery/parcelRoutes");
 // =====================
 // Routes Use
 // =====================
@@ -132,6 +135,9 @@ app.use('/api/ai-tutor', aiTutorRoutes);
 app.use('/api/squads', squadRoutes);
 app.use('/api', youtubeRoute);
 app.use('/api/gta', gtaRoutes);
+
+app.use("/api/pickers", pickerRoutes);
+app.use("/api/parcels", parcelRoutes);
 
 // =====================
 // Test Route
