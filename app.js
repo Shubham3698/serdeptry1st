@@ -102,6 +102,7 @@ const gtaRoutes = require('./routes/gtaRoutes');
 
 const pickerRoutes = require("./routes/cozyDelivery/pickerRoutes");
 const parcelRoutes = require("./routes/cozyDelivery/parcelRoutes");
+const cozyUserRoutes = require("./routes/cozyDelivery/cozyUserRoutes");
 // =====================
 // Routes Use
 // =====================
@@ -138,6 +139,7 @@ app.use('/api/gta', gtaRoutes);
 
 app.use("/api/pickers", pickerRoutes);
 app.use("/api/parcels", parcelRoutes);
+app.use("/api/cozy-users", cozyUserRoutes);
 
 // =====================
 // Test Route
